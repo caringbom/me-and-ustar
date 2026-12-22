@@ -10,8 +10,10 @@
 <link rel="stylesheet" href="style.css">
 <style>
 .lineup{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:28px}
-.lineup div{text-align:center;font-size:13px;color:var(--mute)}
+.lineup div{text-align:center;font-size:15px;color:var(--mute)}
 .gram{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gram svg{max-width:220px;margin:0 auto;display:block}
+.gram p{font-size:16px;color:var(--mute);margin:4px 0 0}
 .gram .card{text-align:center}
 .gram .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
 .gram svg{width:100%;height:auto}
@@ -97,8 +99,8 @@
 </div></section>
 
 <section class="band" id="b-gram" style="background:var(--bg2)"><div class="wrap">
-  <h2>캐릭터 문법: 네 글자가 곧 생김새</h2>
-  <p class="mute">몸은 모두 같은 말랑한 모찌형. 몸 색은 마을, 나머지 네 부위가 네 글자를 보여 줘요. 이 규칙만 지키면 누구나 새 포즈·굿즈를 만들 수 있어요.</p>
+  <h2>캐릭터 문법: 마을색 옷, 나만의 소품과 자세</h2>
+  <p class="mute">모두 같은 2등신 파스텔 꼬마예요. 옷 색은 사는 마을(분석가 라벤더 · 이상가 세이지 · 수호자 틸 · 탐험가 머스터드)을 따르고, 헤어·모자·옷·도구가 유형마다 달라요. 자세에도 규칙이 있어요: E는 몸을 여는 자세(손 흔들기·들어 올리기·가리키기), I는 모으는 자세(두 손으로 안기·턱 괴기·허리 짚기). 알파벳이나 글자는 캐릭터에 넣지 않아요.</p>
   <div class="gram" id="gram" style="margin-top:20px"></div>
 </div></section>
 
@@ -118,7 +120,7 @@
   <h2>모션: 다가오고, 함께 열고, 인사한다</h2>
   <div class="grid3" style="margin-top:18px">
     <div class="card"><h3>다가오기</h3><p>문에서 작게 나와 길을 따라 커지며 화면 앞으로. 9초 주기, 1.5초 간격으로 6명.</p></div>
-    <div class="card"><h3>숨쉬기·깜빡임</h3><p>모든 캐릭터는 2.6초 숨쉬기, 5초마다 눈 깜빡임. E 유형은 손을 흔들고, F 유형은 하트가 둥실.</p></div>
+    <div class="card"><h3>숨쉬기·깜빡임</h3><p>모든 캐릭터는 2.6초 숨쉬기, 5초마다 눈 깜빡임. 손 흔드는 친구는 팔을 흔들고, 전구·풍선·깃발·케이크·공은 둥실 떠올라요.</p></div>
     <div class="card"><h3>문 열기</h3><p>양쪽 문 1.2초 회전 → 0.9초 뒤 캐릭터가 튀어나오듯 등장 → 1.6초 뒤 인사말. 움직임 줄이기 설정이면 모두 정지 화면.</p></div>
   </div>
 </div></section>
@@ -161,19 +163,15 @@
 <footer class="band"><div class="wrap"><p>열림 브랜드 킷 v0.1 · 캐릭터와 세계관은 이 프로젝트를 위해 새로 만든 것이에요.</p><a href="index.html">사이트로 돌아가기</a></div></footer>
 
 <script src="data.js"></script>
+<script src="draw.js"></script>
 <script src="chars.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
 $('lineup').innerHTML = ORDER.map(t => `<div>${charSVG(t)}${TYPES[t].name}<br>${t}</div>`).join('');
 $('dists').innerHTML = Object.entries(GROUPS).map(([g, v]) => `<div class="dist" style="--g:${v.c}"><h3>${v.name}</h3><p class="mute">${v.who} · ${v.desc}</p><div class="row">${ORDER.filter(t => grp(t) === g).map(t => `<a class="tile" href="index.html#${t.toLowerCase()}">${charSVG(t)}<b>${TYPES[t].name}</b><small>${t}</small></a>`).join('')}</div></div>`).join('');
-const G = [
-  ['E / I', '팔', 'ENFP', 'INFP', '활짝 편 팔, 손 흔들기', '등불을 든 팔, 조용한 빛'],
-  ['S / N', '머리', 'ISFJ', 'INFJ', '새싹: 지금 여기에 뿌리', '별 안테나: 먼 가능성 수신'],
-  ['T / F', '얼굴', 'INTP', 'INFP', '동그란 안경: 분석', '볼터치와 하트: 공감'],
-  ['J / P', '소품', 'ESTJ', 'ESTP', '목도리: 단정한 계획', '가방: 언제든 떠날 준비']
-];
-$('gram').innerHTML = G.map(g => `<div class="card"><h3>${g[0]} · ${g[1]}</h3><div class="vs">${charSVG(g[2])}${charSVG(g[3])}</div><b>${g[0][0]} · ${g[4]}</b><b style="margin-top:6px">${g[0][4]} · ${g[5]}</b></div>`).join('');
+const PK = {hold:'두 손으로 안기',think:'턱 괴기',point:'앞을 가리키기',wave:'손 흔들기',raise:'높이 들어 올리기',hip:'허리 짚기'};
+$('gram').innerHTML = ORDER.map(t => `<div class="card">${charSVG(t)}<b>${TYPES[t].name} · ${t}</b><p>${SPEC[t][8]}</p><p>자세: ${PK[SPEC[t][5]]}</p></div>`).join('');
 const C = [['밤하늘 바탕', '#14172E'], ['패널', '#232853'], ['문빛 금색 (강조)', '#FFD27A'], ['문틀 나무', '#6B4A36']];
 $('sw').innerHTML = C.map(c => `<div><i style="background:${c[1]}"></i><p>${c[0]}<br><span class="mute">${c[1]}</span></p></div>`).join('') +
   Object.values(GROUPS).map(v => `<div><i style="background:${v.c}"></i><p>${v.name}<br><span class="mute">${v.c}</span></p></div>`).join('');
