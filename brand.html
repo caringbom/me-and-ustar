@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>열림 브랜드 킷</title>
+<meta name="claude:search" content="열림 MBTI 캐릭터 서비스의 기획서이자 브랜드 킷입니다. 타깃별 니즈, 3분 경험 여정, 화면 구성, 네 개의 마을 세계관, 16개 캐릭터를 만드는 조합 규칙, 컬러와 서체 토큰, 모션 원칙, 말투 가이드, 관계 분석 규칙, 윤리 원칙과 다음 단계를 한 페이지에 정리했습니다. 남색 밤하늘 바탕에 금빛 문과 동그란 캐릭터 일러스트가 있는 디자인 시스템 문서 형식입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.lineup{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:28px}
+.lineup div{text-align:center;font-size:13px;color:var(--mute)}
+.gram{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gram .card{text-align:center}
+.gram .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+.gram svg{width:100%;height:auto}
+.gram b{font-family:Jua,sans-serif;font-weight:400;display:block}
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sw div{border-radius:18px;overflow:hidden;background:var(--bg2)}
+.sw i{display:block;height:78px}
+.sw p{padding:10px 14px;margin:0;font-size:14px}
+.sw16{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:12px}
+.sw16 div{border-radius:12px;padding:30px 4px 6px;font-size:12px;text-align:center;color:#16182F;font-weight:700}
+.do{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.do .card p{border-bottom:1px solid var(--line);padding:8px 0;margin:0}
+.wt{display:grid;grid-template-columns:7em repeat(4,minmax(0,1fr));gap:6px;align-items:center;font-size:14px;margin:6px 0}
+.wt .b{height:12px;border-radius:9px;background:var(--panel);overflow:hidden}.wt .b i{display:block;height:100%;background:var(--gold)}
+.wt.h{color:var(--mute)}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.who h3{color:var(--gold)}
+.who ul,.card ul{margin:8px 0 0;padding-left:1.2em}
+.tok{background:#0E1024;border-radius:18px;padding:16px;font-size:14px;overflow-x:auto;position:relative}
+.tok button{position:absolute;right:10px;top:10px;background:var(--panel);color:var(--ink);min-height:36px;padding:6px 14px;font-size:14px}
+@media(max-width:900px){.lineup,.sw16{grid-template-columns:repeat(4,minmax(0,1fr))}.gram,.sw{grid-template-columns:repeat(2,minmax(0,1fr))}.who{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.do{grid-template-columns:minmax(0,1fr)}.wt{grid-template-columns:5.5em repeat(4,minmax(0,1fr));font-size:13px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 26 30" aria-hidden="true"><path d="M2 30V13a11 11 0 0 1 22 0v17z" fill="#6B4A36"/><path d="M5 30V13.5a8 8 0 0 1 16 0V30z" fill="#FFD27A"/><path d="M5 30V13.5a8 8 0 0 1 8-8V30z" fill="#8C5E3F"/></svg>열림</a>
+  <a class="l" href="index.html#test">3분 테스트</a>
+  <a class="l" href="index.html#doors">16개의 문</a>
+  <a class="l" href="brand.html">브랜드·기획</a>
+</div></nav>
+
+<header class="band">
+  <div class="wrap">
+    <p class="mute">서비스 기획서 · 브랜드 킷 v0.1 · 2026-12-22</p>
+    <h1>열림: 문을 열고, 나를 닮은 친구를 만나는 마을</h1>
+    <p class="lede" style="font-size:18px;max-width:44em;color:var(--mute);margin-top:16px">10·20·30대 누구나 3분 안에 자기 유형을 확인하고, 그 유형을 닮은 캐릭터에게서 공감과 용기를 받는 곳. 결과는 진로와 관계(연애·친구, 가족, 상사·동료·팀원)에서 바로 써먹을 수 있는 말로 바꿔 전해요.</p>
+    <div class="lineup" id="lineup"></div>
+  </div>
+</header>
+
+<div class="secnav" style="top:57px"><div class="scroll"><a href="#b-why">기획 의도</a><a href="#b-who">타깃</a><a href="#b-flow">경험 여정</a><a href="#b-world">세계관</a><a href="#b-gram">캐릭터 문법</a><a href="#b-color">컬러·서체</a><a href="#b-motion">모션</a><a href="#b-voice">말투</a><a href="#b-logic">관계 규칙</a><a href="#b-ethic">원칙</a><a href="#b-next">다음 단계</a></div></div>
+
+<section class="band" id="b-why" style="background:var(--bg2)"><div class="wrap">
+  <h2>기획 의도: 결과표가 아니라 "만남"을 설계한다</h2>
+  <div class="grid3" style="margin-top:20px">
+    <div class="card"><h3>문제</h3><p>기존 MBTI 테스트는 문항이 길고(60~90개) 결과가 글 위주라, 끝까지 읽고 실제 관계에 적용하기 어려워요. "조심할 유형"은 낙인처럼 읽히기도 해요.</p></div>
+    <div class="card"><h3>해결</h3><p>12문항 3분 테스트로 진입 장벽을 낮추고, 결과를 캐릭터 한 명으로 의인화해 공감과 응원을 먼저 건네요. 관계 분석은 "맞춰 가는 법"과 함께 제시해요.</p></div>
+    <div class="card"><h3>차별점</h3><p>네 글자가 그대로 캐릭터의 생김새가 되는 조합 규칙. 유형을 몰라도 캐릭터만 보면 성향이 읽히고, 친구 캐릭터와 나란히 놓으면 관계가 보여요.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="b-who"><div class="wrap">
+  <h2>타깃: 10·20·30, 지금 가장 궁금한 질문이 다르다</h2>
+  <p class="mute">성별 구분 없이 한 화면을 쓰고, 세대별로 먼저 눈이 가는 섹션을 다르게 둬요.</p>
+  <div class="who" style="margin-top:20px">
+    <div class="card"><h3>10대</h3><p><b>"나는 뭘 잘하지?"</b></p><ul><li>진로 탐색, 학과 선택</li><li>친구·반 친구와의 관계</li><li>부모님과의 대화</li></ul><p class="mute" style="margin-top:10px">핵심 섹션: 커리어 진로, 가족</p></div>
+    <div class="card"><h3>20대</h3><p><b>"나랑 맞는 사람은?"</b></p><ul><li>취업 준비, 첫 직장</li><li>연애·친구 궁합</li><li>결과 공유와 비교</li></ul><p class="mute" style="margin-top:10px">핵심 섹션: 연애·친구, 1:1 궁합, 복사·공유</p></div>
+    <div class="card"><h3>30대</h3><p><b>"이 관계, 어떻게 풀지?"</b></p><ul><li>커리어 전환, 리더 역할</li><li>상사·동료·팀원 관계</li><li>배우자·가족 관계</li></ul><p class="mute" style="margin-top:10px">핵심 섹션: 직장 관계, 리더 스타일</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="b-flow" style="background:var(--bg2)"><div class="wrap">
+  <h2>경험 여정: 3분 안에 문을 연다</h2>
+  <div class="steps">
+    <div><b>0:00</b>입장<div class="bar"><i style="width:8%"></i></div><span class="mute">문에서 캐릭터들이 걸어 나와 다가와요. 버튼 하나: "문 열고 시작하기".</span></div>
+    <div><b>0:15</b>12문항<div class="bar"><i style="width:70%"></i></div><span class="mute">축마다 3문항, 4단계 응답. 동행 캐릭터가 발자국 길을 따라 문으로 걸어가요.</span></div>
+    <div><b>2:30</b>문 열기<div class="bar"><i style="width:85%"></i></div><span class="mute">양쪽 문이 열리고 빛 속에서 내 캐릭터가 나와 인사해요.</span></div>
+    <div><b>3:00</b>결과<div class="bar"><i style="width:100%"></i></div><span class="mute">공감 → 응원 → 진로 → 궁합 → 가족 → 직장 → 1:1 비교 순서.</span></div>
+  </div>
+  <h3 style="margin-top:32px">화면 구성</h3>
+  <div class="grid3" style="margin-top:12px">
+    <div class="card"><h3>홈</h3><ul><li>걸어오는 캐릭터 장면</li><li>3분 여정 안내</li><li>4개 마을 · 16개의 문 (유형을 아는 사람은 바로 선택)</li><li>지난 결과 다시 보기</li></ul></div>
+    <div class="card"><h3>테스트</h3><ul><li>진행 길 + 동행 캐릭터</li><li>A/B 상황 카드, 4단계 원</li><li>이전으로, 키보드 1–4</li><li>마지막 문항 뒤 문 열림 연출</li></ul></div>
+    <div class="card"><h3>결과 (#유형)</h3><ul><li>캐릭터, 축별 비율 막대</li><li>공감·강점·성장·응원</li><li>진로 5개, 맞는/닳는 환경, 리더 스타일</li><li>연애·친구, 가족, 상사·동료·팀원</li><li>1:1 궁합, 결과 복사</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="b-world"><div class="wrap">
+  <h2>세계관: 네 개의 마을, 하나의 금빛 문</h2>
+  <p class="mute">기질(NT·NF·SJ·SP)별로 마을을 나누고 각 마을에 색을 하나씩 줘요. 모든 마을의 문은 같은 금빛, "누구에게나 열린다"는 뜻이에요.</p>
+  <div class="dists" id="dists"></div>
+</div></section>
+
+<section class="band" id="b-gram" style="background:var(--bg2)"><div class="wrap">
+  <h2>캐릭터 문법: 네 글자가 곧 생김새</h2>
+  <p class="mute">몸은 모두 같은 말랑한 모찌형. 몸 색은 마을, 나머지 네 부위가 네 글자를 보여 줘요. 이 규칙만 지키면 누구나 새 포즈·굿즈를 만들 수 있어요.</p>
+  <div class="gram" id="gram" style="margin-top:20px"></div>
+</div></section>
+
+<section class="band" id="b-color"><div class="wrap">
+  <h2>컬러·서체: 해 질 녘 하늘과 금빛 문</h2>
+  <p class="mute">바탕은 밤하늘 남색 하나로 고정(라이트·다크 동일), 강조는 문빛 금색 하나. 마을색은 캐릭터와 결과 화면에만 써요.</p>
+  <div class="sw" style="margin-top:18px" id="sw"></div>
+  <div class="sw16" id="sw16"></div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="card"><h3 style="font-size:40px">Jua 주아</h3><p class="mute">제목·숫자·캐릭터 이름. 둥근 획이 캐릭터의 말랑함과 맞아요. 32–64px, 행간 1.1.</p></div>
+    <div class="card"><h3 style="font-family:'Gowun Dodum';font-size:28px">고운돋움 Gowun Dodum</h3><p class="mute">본문 16–17px, 행간 1.65, 줄 길이 40자 안팎. 랑데부 브랜드 킷과 같은 본문 서체를 이어 써요.</p></div>
+  </div>
+  <div class="tok" style="margin-top:16px"><button id="cp">복사</button><pre id="tokens" style="margin:0"></pre></div>
+</div></section>
+
+<section class="band" id="b-motion" style="background:var(--bg2)"><div class="wrap">
+  <h2>모션: 다가오고, 함께 열고, 인사한다</h2>
+  <div class="grid3" style="margin-top:18px">
+    <div class="card"><h3>다가오기</h3><p>문에서 작게 나와 길을 따라 커지며 화면 앞으로. 9초 주기, 1.5초 간격으로 6명.</p></div>
+    <div class="card"><h3>숨쉬기·깜빡임</h3><p>모든 캐릭터는 2.6초 숨쉬기, 5초마다 눈 깜빡임. E 유형은 손을 흔들고, F 유형은 하트가 둥실.</p></div>
+    <div class="card"><h3>문 열기</h3><p>양쪽 문 1.2초 회전 → 0.9초 뒤 캐릭터가 튀어나오듯 등장 → 1.6초 뒤 인사말. 움직임 줄이기 설정이면 모두 정지 화면.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="b-voice"><div class="wrap">
+  <h2>말투: 판정하지 않고, 곁에서 말 건다</h2>
+  <div class="do" style="margin-top:18px">
+    <div class="card"><h3 style="color:#9BE3A6">이렇게</h3><p>"이런 순간, 있었죠?" — 공감으로 시작</p><p>"맞춰 가면 좋은 사이" — 방법과 함께</p><p>"느린 게 아니라 깊은 거예요" — 약점을 다르게 보기</p><p>"유형보다 경험과 흥미가 먼저예요" — 한계 밝히기</p></div>
+    <div class="card"><h3 style="color:#FF9AAE">이렇게 말하지 않기</h3><p>"최악의 궁합", "상극" — 낙인</p><p>"당신은 ~한 사람입니다" — 단정</p><p>"이 직업은 맞지 않아요" — 가능성 차단</p><p>성별·나이로 성향을 묶는 말</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="b-logic" style="background:var(--bg2)"><div class="wrap">
+  <h2>관계 규칙: 관계마다 중요한 글자가 다르다</h2>
+  <p class="mute">각 관계에서 글자가 "같을 때" 얼마나 편한지를 막대로 표시했어요(다를 때의 보완 점수는 별도). 점수가 가장 높은 두 유형을 추천, 차이가 가장 큰 두 유형을 "조심"으로 보여 주고 이유 문장과 팁을 함께 붙여요.</p>
+  <div style="margin-top:18px" id="wt"></div>
+  <p class="mute" style="margin-top:12px">예: 연애·친구는 S/N이 같을 때(대화가 통함) 가장 중요하고 E/I·T/F·J/P는 다를 때 서로를 보완해요. 상사 관계는 상사가 J(구조·기한 제시)일 때 가산점을 줘요. 경향을 보는 규칙이며 학술적 검증을 거친 공식은 아니에요.</p>
+</div></section>
+
+<section class="band" id="b-ethic"><div class="wrap">
+  <h2>원칙: 진단이 아니라 대화의 시작</h2>
+  <div class="grid3" style="margin-top:18px">
+    <div class="card"><h3>한계 밝히기</h3><p>12문항 간이 버전임을 결과와 푸터에 적어요. 공식 MBTI® 검사를 대신하지 않아요.</p></div>
+    <div class="card"><h3>개인정보 최소화</h3><p>답변은 서버로 보내지 않아요. 브라우저에 마지막 결과만 남기고, 로그인 없이 써요.</p></div>
+    <div class="card"><h3>낙인 금지</h3><p>"조심"에는 반드시 이유와 맞춰 가는 방법을 함께 둬요. 채용·평가에 쓰지 말자는 안내를 넣어요.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="b-next" style="background:var(--bg2)"><div class="wrap">
+  <h2>다음 단계 (제안)</h2>
+  <div class="steps">
+    <div><b>v0.1</b>지금<div class="bar"><i style="width:25%"></i></div><span class="mute">12문항, 16캐릭터, 결과 7개 섹션, 1:1 궁합, 결과 복사.</span></div>
+    <div><b>v0.2</b>공유<div class="bar"><i style="width:50%"></i></div><span class="mute">결과 카드 이미지 저장, 친구 초대 링크로 둘의 궁합 보기.</span></div>
+    <div><b>v0.3</b>정밀<div class="bar"><i style="width:75%"></i></div><span class="mute">축당 문항 확대(정밀 모드), 유저 테스트로 문항 다듬기.</span></div>
+    <div><b>v1.0</b>상담<div class="bar"><i style="width:100%"></i></div><span class="mute">AI 캐릭터와 대화하는 진로·관계 상담, 커리어 코치 연결.</span></div>
+  </div>
+  <p class="mute" style="margin-top:16px">확인할 지표(제안): 테스트 완료율, 결과 페이지 체류 시간, 1:1 궁합 사용률, 결과 복사율.</p>
+</div></section>
+
+<footer class="band"><div class="wrap"><p>열림 브랜드 킷 v0.1 · 캐릭터와 세계관은 이 프로젝트를 위해 새로 만든 것이에요.</p><a href="index.html">사이트로 돌아가기</a></div></footer>
+
+<script src="data.js"></script>
+<script src="chars.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+$('lineup').innerHTML = ORDER.map(t => `<div>${charSVG(t)}${TYPES[t].name}<br>${t}</div>`).join('');
+$('dists').innerHTML = Object.entries(GROUPS).map(([g, v]) => `<div class="dist" style="--g:${v.c}"><h3>${v.name}</h3><p class="mute">${v.who} · ${v.desc}</p><div class="row">${ORDER.filter(t => grp(t) === g).map(t => `<a class="tile" href="index.html#${t.toLowerCase()}">${charSVG(t)}<b>${TYPES[t].name}</b><small>${t}</small></a>`).join('')}</div></div>`).join('');
+const G = [
+  ['E / I', '팔', 'ENFP', 'INFP', '활짝 편 팔, 손 흔들기', '등불을 든 팔, 조용한 빛'],
+  ['S / N', '머리', 'ISFJ', 'INFJ', '새싹: 지금 여기에 뿌리', '별 안테나: 먼 가능성 수신'],
+  ['T / F', '얼굴', 'INTP', 'INFP', '동그란 안경: 분석', '볼터치와 하트: 공감'],
+  ['J / P', '소품', 'ESTJ', 'ESTP', '목도리: 단정한 계획', '가방: 언제든 떠날 준비']
+];
+$('gram').innerHTML = G.map(g => `<div class="card"><h3>${g[0]} · ${g[1]}</h3><div class="vs">${charSVG(g[2])}${charSVG(g[3])}</div><b>${g[0][0]} · ${g[4]}</b><b style="margin-top:6px">${g[0][4]} · ${g[5]}</b></div>`).join('');
+const C = [['밤하늘 바탕', '#14172E'], ['패널', '#232853'], ['문빛 금색 (강조)', '#FFD27A'], ['문틀 나무', '#6B4A36']];
+$('sw').innerHTML = C.map(c => `<div><i style="background:${c[1]}"></i><p>${c[0]}<br><span class="mute">${c[1]}</span></p></div>`).join('') +
+  Object.values(GROUPS).map(v => `<div><i style="background:${v.c}"></i><p>${v.name}<br><span class="mute">${v.c}</span></p></div>`).join('');
+$('sw16').innerHTML = ORDER.map(t => `<div style="background:${TYPES[t].c}">${t}</div>`).join('');
+const tok = { color: { bg: '#14172E', panel: '#232853', ink: '#F4F1FF', gold: '#FFD27A', wood: '#6B4A36', district: Object.fromEntries(Object.entries(GROUPS).map(([k, v]) => [k, v.c])), type: Object.fromEntries(ORDER.map(t => [t, TYPES[t].c])) }, font: { display: 'Jua', body: 'Gowun Dodum' }, radius: { card: 22, pill: 999 }, motion: { breathe: '2.6s', blink: '5s', approach: '9s', door: '1.2s' } };
+$('tokens').textContent = JSON.stringify(tok, null, 2);
+$('cp').onclick = async () => { try { await navigator.clipboard.writeText($('tokens').textContent); $('cp').textContent = '복사됨'; } catch { $('cp').textContent = '복사 불가'; } };
+const ctxs = Object.entries(CTX);
+$('wt').innerHTML = `<div class="wt h"><span>관계</span><span>E/I 같음</span><span>S/N 같음</span><span>T/F 같음</span><span>J/P 같음</span></div>` +
+  ctxs.map(([k, c]) => `<div class="wt"><span>${c.label}</span>${c.b.map(w => `<div class="b" title="같음 ${w[0]} · 다름 ${w[1]}"><i style="width:${w[0] / 3 * 100}%"></i></div>`).join('')}</div>`).join('');
+}
+</script>
+</body>
+</html>
